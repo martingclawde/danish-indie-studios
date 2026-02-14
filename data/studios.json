@@ -10,7 +10,9 @@
         "LIMBO",
         "INSIDE"
       ],
-      "website": "https://playdead.com/"
+      "website": "https://playdead.com/",
+      "contactEmail": null,
+      "contactUrl": "https://playdead.com/contact"
     },
     {
       "name": "Ghost Ship Games",
@@ -19,7 +21,9 @@
       "knownFor": [
         "Deep Rock Galactic"
       ],
-      "website": "https://ghostship.dk/"
+      "website": "https://ghostship.dk/",
+      "contactEmail": null,
+      "contactUrl": "https://ghostship.dk/contact"
     },
     {
       "name": "ThroughLine Games",
@@ -28,7 +32,9 @@
       "knownFor": [
         "Forgotton Anne"
       ],
-      "website": "https://throughlinegames.com/"
+      "website": "https://throughlinegames.com/",
+      "contactEmail": "contact@throughlinegames.com",
+      "contactUrl": null
     },
     {
       "name": "Triband",
@@ -38,7 +44,9 @@
         "WHAT THE GOLF?",
         "WHAT THE BAT?"
       ],
-      "website": "https://triband.co/"
+      "website": "https://triband.co/",
+      "contactEmail": null,
+      "contactUrl": "https://triband.co/contact"
     },
     {
       "name": "Bedtime Digital Games",
@@ -47,7 +55,9 @@
       "knownFor": [
         "Figment"
       ],
-      "website": "https://bedtime.io/"
+      "website": "https://bedtime.io/",
+      "contactEmail": "contact@bedtime.io",
+      "contactUrl": null
     },
     {
       "name": "Die Gute Fabrik",
@@ -57,7 +67,9 @@
         "Mutazione",
         "Saltsea Chronicles"
       ],
-      "website": "https://diegutefabrik.com/"
+      "website": "https://diegutefabrik.com/",
+      "contactEmail": null,
+      "contactUrl": "https://diegutefabrik.com/contact"
     },
     {
       "name": "BetaDwarf",
@@ -67,7 +79,9 @@
         "Minion Masters",
         "FORCED"
       ],
-      "website": "https://betadwarf.com/"
+      "website": "https://betadwarf.com/",
+      "contactEmail": "info@betadwarf.com",
+      "contactUrl": null
     },
     {
       "name": "Slipgate Ironworks",
@@ -77,7 +91,9 @@
         "Ghostrunner (co-dev)",
         "Graven"
       ],
-      "website": "https://slipgate-ironworks.com/"
+      "website": "https://slipgate-ironworks.com/",
+      "contactEmail": "info@slipgate-ironworks.com",
+      "contactUrl": null
     },
     {
       "name": "Coatsink (Copenhagen)",
@@ -86,7 +102,9 @@
       "knownFor": [
         "PHOGS!"
       ],
-      "website": "https://coatsink.com/"
+      "website": "https://coatsink.com/",
+      "contactEmail": null,
+      "contactUrl": "https://coatsink.com/contact"
     },
     {
       "name": "PortaPlay",
@@ -96,7 +114,9 @@
         "Broken Age (co-dev)",
         "Tales from the Borderlands (co-dev)"
       ],
-      "website": "https://portaplay.dk/"
+      "website": "https://portaplay.dk/",
+      "contactEmail": "hansvonknut@portaplay.dk",
+      "contactUrl": null
     },
     {
       "name": "Kong Orange",
@@ -105,7 +125,9 @@
       "knownFor": [
         "Pong Wave VR"
       ],
-      "website": "https://kongorange.com/"
+      "website": "https://kongorange.com/",
+      "contactEmail": "mail@kongorange.com",
+      "contactUrl": null
     },
     {
       "name": "Lone Wolf Technology",
@@ -114,7 +136,9 @@
       "knownFor": [
         "GORN"
       ],
-      "website": "https://gornvr.com/"
+      "website": "https://gornvr.com/",
+      "contactEmail": null,
+      "contactUrl": "https://gornvr.com/contact"
     }
   ]
 }

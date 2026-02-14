@@ -101,7 +101,11 @@
             </div>
           </div>
         </div>
-        ${s.knownFor?.length ? `<div style="color:var(--muted);font-size:13px">Known for:</div><ul>${s.knownFor.map(k=>`<li>${escapeHtml(k)}</li>`).join('')}</ul>` : ''}
+        <div class="meta" style="margin-top:6px">
+          ${s.contactEmail ? `<span class=\"pill\">✉️ <a href=\"mailto:${s.contactEmail}\" style=\"color:var(--accent);text-decoration:none\">${escapeHtml(s.contactEmail)}</a></span>` : ''}
+          ${(!s.contactEmail && s.contactUrl) ? `<span class=\"pill\">🔗 <a href=\"${s.contactUrl}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);text-decoration:none\">Contact</a></span>` : ''}
+        </div>
+        ${s.knownFor?.length ? `<div style=\"color:var(--muted);font-size:13px\">Known for:</div><ul>${s.knownFor.map(k=>`<li>${escapeHtml(k)}</li>`).join('')}</ul>` : ''}
       `;
       grid.appendChild(card);
     }
