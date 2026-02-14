@@ -1,0 +1,120 @@
+{
+  "updatedAt": "2026-02-14",
+  "country": "Denmark",
+  "studios": [
+    {
+      "name": "Playdead",
+      "city": "Copenhagen",
+      "focus": "Indie / premium",
+      "knownFor": [
+        "LIMBO",
+        "INSIDE"
+      ],
+      "website": "https://playdead.com/"
+    },
+    {
+      "name": "Ghost Ship Games",
+      "city": "Copenhagen",
+      "focus": "Co-op / PC+console",
+      "knownFor": [
+        "Deep Rock Galactic"
+      ],
+      "website": "https://ghostship.dk/"
+    },
+    {
+      "name": "ThroughLine Games",
+      "city": "Copenhagen",
+      "focus": "Narrative",
+      "knownFor": [
+        "Forgotton Anne"
+      ],
+      "website": "https://throughlinegames.com/"
+    },
+    {
+      "name": "Triband",
+      "city": "Copenhagen",
+      "focus": "Comedy / puzzle",
+      "knownFor": [
+        "WHAT THE GOLF?",
+        "WHAT THE BAT?"
+      ],
+      "website": "https://triband.co/"
+    },
+    {
+      "name": "Bedtime Digital Games",
+      "city": "Copenhagen",
+      "focus": "Co-op / strategy",
+      "knownFor": [
+        "Figment"
+      ],
+      "website": "https://bedtime.io/"
+    },
+    {
+      "name": "Die Gute Fabrik",
+      "city": "Copenhagen",
+      "focus": "Indie / experimental",
+      "knownFor": [
+        "Mutazione",
+        "Saltsea Chronicles"
+      ],
+      "website": "https://diegutefabrik.com/"
+    },
+    {
+      "name": "BetaDwarf",
+      "city": "Copenhagen",
+      "focus": "Co-op / action",
+      "knownFor": [
+        "Minion Masters",
+        "FORCED"
+      ],
+      "website": "https://betadwarf.com/"
+    },
+    {
+      "name": "Slipgate Ironworks",
+      "city": "Aalborg",
+      "focus": "Action / FPS",
+      "knownFor": [
+        "Ghostrunner (co-dev)",
+        "Graven"
+      ],
+      "website": "https://slipgate-ironworks.com/"
+    },
+    {
+      "name": "Coatsink (Copenhagen)",
+      "city": "Copenhagen",
+      "focus": "Indie publishing & dev",
+      "knownFor": [
+        "PHOGS!"
+      ],
+      "website": "https://coatsink.com/"
+    },
+    {
+      "name": "PortaPlay",
+      "city": "Copenhagen",
+      "focus": "Narrative / adventure",
+      "knownFor": [
+        "Broken Age (co-dev)",
+        "Tales from the Borderlands (co-dev)"
+      ],
+      "website": "https://portaplay.dk/"
+    },
+    {
+      "name": "Kong Orange",
+      "city": "Copenhagen",
+      "focus": "VR / immersive",
+      "knownFor": [
+        "Pong Wave VR"
+      ],
+      "website": "https://kongorange.com/"
+    },
+    {
+      "name": "Lone Wolf Technology",
+      "city": "Copenhagen",
+      "focus": "VR",
+      "knownFor": [
+        "GORN"
+      ],
+      "website": "https://gornvr.com/"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Danish Indie Game Studios — mini DB</title>
+  <style>
+    :root{--bg:#0b0b0c;--panel:#101012;--panel2:#141418;--border:#25252a;--text:#e7e7ea;--muted:#9aa0a6;--accent:#7aa2f7;}
+    html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;}
+    header{padding:16px 14px;border-bottom:1px solid var(--border);background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0));}
+    h1{margin:0 0 6px 0;font-size:18px;}
+    .sub{color:var(--muted);font-size:13px;}
+    .wrap{max-width:980px;margin:0 auto;}
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border);}
+    input,select{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:14px;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:14px;}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;}
+    .name{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;}
+    .name a{color:var(--text);text-decoration:none;}
+    .name a:hover{color:var(--accent);}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted);font-size:12px;}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;}
+    ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px;}
+    footer{padding:14px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Danish Indie Game Studios — mini DB</h1>
+      <div class="sub">Curated starter list (not exhaustive). Updated: <span id="updatedAt">—</span>. Data: <a href="./data/studios.json" style="color: var(--accent)">JSON</a></div>
+    </header>
+
+    <div class="toolbar">
+      <input id="q" placeholder="Search studio / city / known-for…" style="flex:1;min-width:240px" />
+      <select id="city">
+        <option value="">All cities</option>
+      </select>
+      <select id="focus">
+        <option value="">All focus</option>
+      </select>
+      <span class="pill" id="count">0 studios</span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <footer>
+      Want this to be a real database? Next step: add more studios + tags (platform, size, hiring) + allow edits via PRs.
+    </footer>
+  </div>
+
+<script>
+(async () => {
+  const res = await fetch('./data/studios.json');
+  const db = await res.json();
+  document.getElementById('updatedAt').textContent = db.updatedAt;
+
+  const qEl = document.getElementById('q');
+  const cityEl = document.getElementById('city');
+  const focusEl = document.getElementById('focus');
+  const grid = document.getElementById('grid');
+  const count = document.getElementById('count');
+
+  const studios = (db.studios || []).map(s => ({
+    ...s,
+    _search: [s.name, s.city, s.focus, ...(s.knownFor||[])].filter(Boolean).join(' ').toLowerCase()
+  }));
+
+  function uniq(arr){ return [...new Set(arr.filter(Boolean))].sort((a,b)=>a.localeCompare(b)); }
+
+  for (const c of uniq(studios.map(s=>s.city))) {
+    const o=document.createElement('option'); o.value=c; o.textContent=c; cityEl.appendChild(o);
+  }
+  for (const f of uniq(studios.map(s=>s.focus))) {
+    const o=document.createElement('option'); o.value=f; o.textContent=f; focusEl.appendChild(o);
+  }
+
+  function render() {
+    const q = qEl.value.trim().toLowerCase();
+    const city = cityEl.value;
+    const focus = focusEl.value;
+
+    const filtered = studios.filter(s => {
+      if (city && s.city !== city) return false;
+      if (focus && s.focus !== focus) return false;
+      if (q && !s._search.includes(q)) return false;
+      return true;
+    });
+
+    grid.innerHTML='';
+    for (const s of filtered) {
+      const card = document.createElement('div');
+      card.className='card';
+      card.innerHTML = `
+        <div class="name">
+          <div>
+            <div style="font-weight:700;font-size:15px"><a href="${s.website}" target="_blank" rel="noopener">${s.name}</a></div>
+            <div class="meta" style="margin-top:6px">
+              ${s.city ? `<span class="pill">📍 ${s.city}</span>` : ''}
+              ${s.focus ? `<span class="pill">${escapeHtml(s.focus)}</span>` : ''}
+            </div>
+          </div>
+        </div>
+        ${s.knownFor?.length ? `<div style="color:var(--muted);font-size:13px">Known for:</div><ul>${s.knownFor.map(k=>`<li>${escapeHtml(k)}</li>`).join('')}</ul>` : ''}
+      `;
+      grid.appendChild(card);
+    }
+
+    count.textContent = `${filtered.length} studios`;
+  }
+
+  function escapeHtml(str){
+    return String(str)
+      .replaceAll('&','&amp;')
+      .replaceAll('<','&lt;')
+      .replaceAll('>','&gt;')
+      .replaceAll('"','&quot;')
+      .replaceAll("'",'&#039;');
+  }
+
+  qEl.addEventListener('input', render);
+  cityEl.addEventListener('change', render);
+  focusEl.addEventListener('change', render);
+
+  render();
+})();
+</script>
+</body>
+</html>
